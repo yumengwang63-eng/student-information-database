@@ -124,5 +124,5 @@
 - 抓取内容有版权：仓库私有，不发布正文；对外只用整理后的统计表。
 - 首页 500 属站点问题，栏目页可直接访问；新机器先验证小样本再全量。
 - `data\cookies*.txt` 为临时文件，可直接删除。
-- 项目目前不是 git 仓库；迁移或长期维护可按需 `git init`（私有）。
+- 项目已建 git 仓库（main 分支）并推送至私有仓库 https://github.com/yumengwang63-eng/student-information-database ，DB 经 Git LFS 管理；data/backups 与 scraper/output/raw 不入库。
 - 新 Qoder 接手建议：先读本文件 → 看 Excel 清单 → 读 scrape.js → 再与用户确认 SQLite schema 开工。
