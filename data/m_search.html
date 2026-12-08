@@ -1,0 +1,52 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>站内搜索-大学生必备网</title>
+<meta name="keywords" content="搜索" />
+<meta name="description" content="站内搜索-大学生必备网" />
+<meta name="applicable-device"content="mobile">
+<meta name="viewport" content="width=device-width; initial-scale=1.0; minimum-scale=1.0; maximum-scale=1.0">
+<link rel="stylesheet" type="text/css" href="/css/style.css?v=2023"/>
+<script src="/js/gaokao.js"></script>
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?8b1932912a241e4038e06c42cebca4f4";
+  var s = document.getElementsByTagName("script")[0]; 
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+</head>
+<body>
+<header>
+<div class="topbar">
+<a href="/" class="logo">大学生必备网</a>
+<a href="/search.html" class="search"><img src="/img/search.png" alt="站内搜索"></a>
+<a href="/menu.html" class="menu">菜单</a>
+</div>
+</header>
+<div style="margin: 10px 0 10px 0;background: #ffffff;float: left;width: 100%;padding: 15px 0;">
+<input type="text" name="q" id="searchinput" class="searchinput" value="输入大学或专业全称" onfocus="if (value =='输入大学或专业全称'){value =''}" onblur="if (value ==''){value='输入大学或专业全称'}" style="width: 58%;height: 38px;line-height: 38px;margin: 0 4%;border: 1px #dddddd solid;float: left;">
+<button class="searchBtn button" id="btnPost" type="submit" onclick="znss(document.getElementById('searchinput').value)" style="width: 66px;height: 40px;line-height: 40px;vertical-align: top;"></button>
+</div>
+<div class="contentbox">
+<div id="article" style="margin-top: 0px;">
+<div class="content">
+<p style="text-align: center;color: #ff3300;font-weight: bold;margin: 10px 0 10px 0;">---高校数据查询---</p><p>微信搜索公众号：<span style="color:#ff3300;font-weight: bold;">大学生圈</span>，发送学校名称，即可查询全国2000多所大学招生章程、录取分数、学科评估、一流专业、王牌专业、收费标准、就业率......</p>
+<p style="text-align:center;"><strong><span style="color:#ff0033;">打开微信--公众号--大学生圈</span></strong> </p><p style="text-align:center;">（长按名称可复制）</p><p style="text-align:center;"><img alt="全国2000多所各大学历年录取分数线查询" title="全国2000多所各大学历年录取分数线查询" src="https://img.dxsbb.com/upFiles/infoImg/my/quan01.jpg" width="424" height="264" align=""> </p><p style="text-align:center;"><img alt="全国2000多所各大学历年录取分数线查询" title="全国2000多所各大学历年录取分数线查询" src="https://img.dxsbb.com/upFiles/infoImg/my/quan02.png" width="424" height="895" align=""> </p><p style="text-align:center;"><span style="color:#ff3300;font-weight: bold;">大学生圈</span></p><p style="text-align:center;">（长按名称可复制）</p><p style="text-align:center;">说明：学校名称请输入全称，简称可能查询不出来</p>
+</div>
+</div>
+</div>
+<div class="bottombox" style="margin-top: 10px;"><a href="../">大学生必备网</a>&nbsp;&nbsp;<a href="https://beian.miit.gov.cn">鄂ICP备12009269号-1</a>&nbsp;&nbsp;<a href="../about/contact.html">联系我们</a></div>
+<script>
+var over
+over=setTimeout(function(){
+$("#over").nextAll().remove();
+clearTimeout(over);
+},3000);
+</script>
+<div id="over"></div>
+</body>
+</html>
