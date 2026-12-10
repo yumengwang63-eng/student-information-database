@@ -126,3 +126,11 @@
 - `data\cookies*.txt` 为临时文件，可直接删除。
 - 项目已建 git 仓库（main 分支）并推送至私有仓库 https://github.com/yumengwang63-eng/student-information-database ，DB 经 Git LFS 管理；data/backups 与 scraper/output/raw 不入库。
 - 新 Qoder 接手建议：先读本文件 → 看 Excel 清单 → 读 scrape.js → 再与用户确认 SQLite schema 开工。
+
+## 10. 2026-12-10 阶段二：图片下载 + 全量 OCR 完成
+
+- **产出**：`data/ocr.db`（19,773 行，36 MB）+ `scraper/output/reports/ocr_results.csv`（42,796 行，37.7 MB）+ `data/image_files.db`（下载清单）+ `scraper/output/reports/ocr_report.md`（完整报告）+ 项目根 `ocr_full_result.zip`（17 MB）。图片文件 `scraper/output/images/`（4.84 GB，19,773 个）本地保留不打包。
+- **数字**：19,921 唯一图片 URL，下载成功 19,773（99.26%，148 张死图 404/403 已核实）；RapidOCR 全量识别 19,773/19,773，0 错误，文本 252 万行，均值置信度 0.955，中位 0.86 s/张；25,283/27,300 篇有图文章有 OCR 文本。
+- **关键工程结论**：RapidOCR 用 GPU 需 onnxruntime-gpu 1.22.0 + nvidia-cudnn-cu12 9.5.1.17 钉版 + nvidia/*/bin 加 PATH + preload_dlls()；**必须单进程**——多进程并发 CUDA 会触发 Windows 驱动 nvlddmkm 事件风暴导致推理回退 CPU（单图恶化到千秒级）。全量运行方式：单进程 GPU + 每 800 张重建进程分块。
+- **工具**：`scraper/tools/extract_images.js`（阶段一提取）、`download_images.js`（下载，断点续传）、`ocr_images.py`（OCR，断点续跑，--export-only 导出 CSV）。
+- 主库 `data/dxsbb.db` 全程只读未改动；内容未推送 Git，待用户确认。

@@ -10,3 +10,14 @@ data/cookies*.txt
 # SQLite 运行期文件
 *.db-wal
 *.db-shm
+
+# 图片文件（体积大，本地保留）
+scraper/output/images/
+
+# Python 缓存
+scraper/tools/__pycache__/
+__pycache__/
+
+# 打包产物（内容与仓库内文件重复，本地保留）
+*.zip
+
